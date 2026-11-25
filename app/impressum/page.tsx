@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
   title: "Impressum",
-  description: "Impressum der Wachstumshandwerk GmbH.",
+  description: "Impressum der EH Wachstumshandwerk GmbH.",
 };
 
 export default function ImpressumPage() {
@@ -17,10 +17,10 @@ export default function ImpressumPage() {
         <div className="mt-10 flex flex-col gap-10 text-[15px] leading-relaxed text-text">
           <section>
             <h2 className="mb-3 text-lg font-bold text-tannengruen">
-              Angaben gemäß § 5 TMG
+              Angaben gemäß § 5 DDG
             </h2>
             <p>
-              Wachstumshandwerk GmbH (in Gründung)
+              EH Wachstumshandwerk GmbH
               <br />
               Uferstraße 57
               <br />
@@ -31,7 +31,6 @@ export default function ImpressumPage() {
           <section>
             <h2 className="mb-3 text-lg font-bold text-tannengruen">Vertreten durch</h2>
             <p>Geschäftsführer: Enver Ilhan</p>
-            <p>Gesellschafter: Hamza Ilhan</p>
           </section>
 
           <section>
@@ -46,14 +45,9 @@ export default function ImpressumPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-bold text-tannengruen">
-              Handelsregister &amp; Umsatzsteuer-ID
-            </h2>
-            <p>
-              Die Wachstumshandwerk GmbH befindet sich aktuell in Gründung. Handelsregisternummer
-              und Umsatzsteuer-Identifikationsnummer werden an dieser Stelle ergänzt, sobald die
-              Eintragung bzw. Erteilung erfolgt ist.
-            </p>
+            <h2 className="mb-3 text-lg font-bold text-tannengruen">Handelsregister</h2>
+            <p>Registergericht: Amtsgericht Frankfurt am Main</p>
+            <p>Registernummer: HRB 145283</p>
           </section>
 
           <section>
@@ -93,8 +87,8 @@ export default function ImpressumPage() {
           <section>
             <h2 className="mb-3 text-lg font-bold text-tannengruen">Haftung für Inhalte</h2>
             <p>
-              Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen
-              Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir
+              Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen
+              Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir
               als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde
               Informationen zu überwachen oder nach Umständen zu forschen, die auf eine
               rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der

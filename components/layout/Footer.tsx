@@ -78,7 +78,7 @@ export function Footer() {
       <div className="border-t border-hintergrund/10 py-6">
         <Container>
           <p className="text-xs text-hintergrund/60">
-            © {year} Wachstumshandwerk GmbH. Alle Rechte vorbehalten.
+            © {year} EH Wachstumshandwerk GmbH. Alle Rechte vorbehalten.
           </p>
         </Container>
       </div>

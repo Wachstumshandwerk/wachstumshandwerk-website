@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
   title: "Datenschutzerklärung",
-  description: "Datenschutzerklärung der Wachstumshandwerk GmbH.",
+  description: "Datenschutzerklärung der EH Wachstumshandwerk GmbH.",
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -30,7 +30,7 @@ export default function DatenschutzPage() {
               Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:
             </p>
             <p>
-              Wachstumshandwerk GmbH (i. G.)
+              EH Wachstumshandwerk GmbH
               <br />
               Enver Ilhan (Geschäftsführer)
               <br />
