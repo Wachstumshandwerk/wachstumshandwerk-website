@@ -62,8 +62,6 @@ export type Job = {
   outro?: { headline: string; text: string };
 };
 
-const NO_COLD_CALLS = "Keine Kaltakquise: Du sprichst mit Menschen, die selbst angefragt haben.";
-
 export function hasCommission(job: Job): boolean {
   return job.commission !== false;
 }
@@ -98,8 +96,8 @@ export function offersFor(job: Job): string[] {
 }
 
 /**
- * Setter, Telesales und Vertriebsinnendienst sind bei uns dieselbe Rolle.
- * Sie stehen unter drei Titeln, damit Bewerber sie unter jedem Begriff finden.
+ * Setter, Telesales, Vertriebsinnendienst und Telefonverkäufer sind bei uns dieselbe Rolle.
+ * Sie stehen unter vier Titeln, damit Bewerber sie unter jedem Begriff finden.
  */
 const setterContent = {
   teaser:
@@ -112,11 +110,15 @@ const setterContent = {
     "Du dokumentierst jeden Kontakt im CRM und kennst deine Zahlen: Anwahlen, Gespräche, Termine.",
   ],
   profile: [
-    "Du hast nachweisbare Erfahrung als Setter, im Telesales oder im Vertriebsinnendienst — auch in der Kaltakquise.",
-    "Du überzeugst in den ersten 30 Sekunden und kommst schnell auf den Punkt.",
-    "Du sprichst Geschäftsführer selbstbewusst und auf Augenhöhe an.",
+    "Du hast nachweisbare Erfahrung als Setter, Telefonverkäufer, im Telesales oder im Vertriebsinnendienst — auch in der Kaltakquise.",
+    "Power, Energie und Leidenschaft bringst du in jedes Gespräch.",
+    "Du bist rhetorisch stark und willst dich ständig weiterentwickeln.",
+    "Du telefonierst so gern, dass du dabei die Zeit vergisst.",
+    "Neukunden am Telefon zu gewinnen ist für dich kein Pflichtprogramm, sondern genau dein Ding.",
+    "Du überzeugst in den ersten 30 Sekunden und sprichst Geschäftsführer selbstbewusst auf Augenhöhe an.",
+    "Du setzt dir große Ziele, für die du dich strecken musst — in der Komfortzone fühlst du dich nicht wohl.",
     "Ein Nein bringt dich nicht aus dem Takt — du wählst die nächste Nummer mit derselben Energie.",
-    "Du willst, dass dein Einkommen mit deinen Terminen wächst.",
+    "Du willst ungedeckelt verdienen und raus aus dem Hamsterrad „Zeit gegen Geld“.",
   ],
   extraOffers: [
     "Ein Closer an deiner Seite, der deine Termine zum Abschluss bringt — du konzentrierst dich auf das, was du am besten kannst.",
@@ -242,25 +244,10 @@ export const jobs: Job[] = [
   },
   {
     slug: "telefonverkaeufer",
-    team: "kundenbetreuung",
+    team: "vertrieb",
     role: "Telefonverkäufer",
     title: "Telefonverkäufer (m/w/d)",
-    teaser: "Du fasst offene Angebote nach und machst aus Interessenten echte Aufträge.",
-    tasks: [
-      "Du rufst Kunden an, die von unseren Handwerksbetrieben ein Angebot bekommen haben, und fasst konsequent nach.",
-      "Du klärst offene Fragen und Einwände — Preis, Zeitpunkt, Ausführung — und hilfst dem Kunden zu einer Entscheidung.",
-      "Du bleibst dran, bis der Kunde beauftragt oder klar abgesagt hat.",
-      "Du gibst den Betrieben Rückmeldung, woran es hakt, damit ihre Angebote besser werden.",
-      "Du dokumentierst jeden Kontakt im CRM.",
-    ],
-    profile: [
-      "Du hast nachweisbare Erfahrung als Telefonverkäufer und kannst deine Abschlüsse belegen.",
-      "Du verkaufst gern — und bei „Ich überleg's mir noch“ hörst du erst richtig zu.",
-      "Du bist hartnäckig, ohne aufdringlich zu sein.",
-      "Ein Nein nimmst du professionell und rufst trotzdem gut gelaunt den nächsten Kunden an.",
-      "Du willst, dass dein Einkommen mit deinem Erfolg wächst.",
-    ],
-    extraOffers: [NO_COLD_CALLS],
+    ...setterContent,
   },
   {
     slug: "closer",
@@ -278,10 +265,12 @@ export const jobs: Job[] = [
     ],
     profile: [
       "Du hast Erfahrung als Closer und nachweisbare Abschlusserfolge, idealerweise im B2B-Vertrieb.",
-      "Du sprichst mit Geschäftsführern auf Augenhöhe.",
+      "Power, Energie und Leidenschaft bringst du in jedes Gespräch.",
+      "Du bist rhetorisch stark und bildest dich ständig weiter.",
+      "Du sprichst mit Geschäftsführern auf Augenhöhe und bleibst ruhig, wenn dein Gegenüber kritisch wird.",
       "Du verstehst, wie ein Handwerksbetrieb tickt — oder willst es schnell lernen.",
-      "Du bleibst ruhig, wenn dein Gegenüber kritisch wird.",
-      "Du willst ungedeckelt verdienen und weißt: Es zählt das Ergebnis, nicht die Stunden.",
+      "Du setzt dir große Ziele, für die du dich strecken musst — in der Komfortzone fühlst du dich nicht wohl.",
+      "Du willst ungedeckelt verdienen und raus aus dem Hamsterrad „Zeit gegen Geld“ — es zählt das Ergebnis, nicht die Stunden.",
     ],
     extraOffers: [
       "Vorqualifizierte Termine von unseren Settern: Du konzentrierst dich voll aufs Closing.",
