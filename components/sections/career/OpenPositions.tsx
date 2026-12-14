@@ -1,12 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { RevealGroup, RevealBlock } from "@/components/motion/RevealBlock";
-import { jobs, offersFor, payLine, type Job, type JobItem } from "@/lib/jobs";
+import {
+  jobs,
+  jobsOfTeam,
+  offersFor,
+  payLine,
+  teams,
+  type Job,
+  type JobItem,
+  type Team,
+  type TeamId,
+} from "@/lib/jobs";
 
 /** Platz für die fixierte Kopfzeile beim Scrollen zu einer Stelle. */
 const HEADER_OFFSET = 100;
@@ -46,26 +56,150 @@ export function OpenPositions() {
         <SectionHeading
           eyebrow="Offene Stellen"
           title="Jobs für dich"
-          subtitle="Klick auf eine Stelle für alle Details. Ist gerade nichts Passendes dabei? Wir freuen uns trotzdem über deine Initiativbewerbung."
+          subtitle="Bei uns arbeiten drei Teams Hand in Hand. Wähl ein Team und klick auf eine Stelle für alle Details."
         />
 
-        <RevealGroup className="flex flex-col gap-4" stagger={0.08}>
-          {jobs.map((job) => (
-            <RevealBlock key={job.slug}>
-              <JobCard
-                job={job}
-                isOpen={openSlug === job.slug}
-                onToggle={() => setOpenSlug(openSlug === job.slug ? null : job.slug)}
-              />
+        <RevealGroup className="grid gap-4 md:grid-cols-3" stagger={0.1}>
+          {teams.map((team) => (
+            <RevealBlock key={team.id}>
+              <TeamTile team={team} />
             </RevealBlock>
           ))}
         </RevealGroup>
 
-        <RevealBlock standalone className="flex justify-center">
-          <Button href="#bewerbung">Initiativ bewerben</Button>
-        </RevealBlock>
+        <div className="flex flex-col gap-16 md:gap-20">
+          {teams.map((team) => (
+            <TeamSection key={team.id} team={team}>
+              {jobsOfTeam(team.id).map((job) => (
+                <RevealBlock key={job.slug}>
+                  <JobCard
+                    job={job}
+                    isOpen={openSlug === job.slug}
+                    onToggle={() => setOpenSlug(openSlug === job.slug ? null : job.slug)}
+                  />
+                </RevealBlock>
+              ))}
+            </TeamSection>
+          ))}
+        </div>
       </Container>
     </section>
+  );
+}
+
+function openPositionsLabel(count: number): string {
+  if (count === 0) return "Initiativ bewerben";
+  return count === 1 ? "1 offene Stelle" : `${count} offene Stellen`;
+}
+
+/** Kachel oben: springt zum Abschnitt des Teams. */
+function TeamTile({ team }: { team: Team }) {
+  const count = jobsOfTeam(team.id).length;
+  return (
+    <a
+      href={`#team-${team.id}`}
+      className="group flex h-full flex-col gap-4 rounded-2xl border border-tannengruen/10 bg-hintergrund p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-akzent/50 hover:shadow-lg hover:shadow-tannengruen/5 md:p-7"
+    >
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-tannengruen text-hintergrund">
+        <TeamIcon id={team.id} />
+      </span>
+      <span className="flex flex-col gap-1">
+        <span className="text-xl font-bold text-tannengruen">{team.name}</span>
+        <span className="text-[15px] leading-relaxed text-text/75">{team.tagline}</span>
+      </span>
+      <span className="mt-auto flex items-center gap-2 text-sm font-semibold text-tannengruen">
+        <span className="rounded-full bg-akzent/15 px-3 py-1">{openPositionsLabel(count)}</span>
+        <span
+          aria-hidden
+          className="transition-transform duration-300 ease-out group-hover:translate-y-0.5"
+        >
+          ↓
+        </span>
+      </span>
+    </a>
+  );
+}
+
+/** Abschnitt eines Teams mit Überschrift und seinen Stellen. */
+function TeamSection({ team, children }: { team: Team; children: ReactNode }) {
+  const hasJobs = jobsOfTeam(team.id).length > 0;
+  return (
+    <section id={`team-${team.id}`} className="flex scroll-mt-28 flex-col gap-6">
+      <RevealBlock standalone className="flex items-start gap-4">
+        <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-tannengruen text-hintergrund">
+          <TeamIcon id={team.id} />
+        </span>
+        <span className="flex flex-col gap-1">
+          <h3 className="text-2xl font-extrabold tracking-tight text-tannengruen md:text-3xl">
+            {team.name}
+          </h3>
+          <p className="max-w-2xl text-[15px] leading-relaxed text-text/75 md:text-base">
+            {team.description}
+          </p>
+        </span>
+      </RevealBlock>
+
+      {hasJobs ? (
+        <RevealGroup className="flex flex-col gap-4" stagger={0.08}>
+          {children}
+        </RevealGroup>
+      ) : (
+        <RevealBlock
+          standalone
+          className="flex flex-col items-start gap-4 rounded-2xl border border-dashed border-tannengruen/25 p-6 md:flex-row md:items-center md:justify-between md:p-7"
+        >
+          <p className="text-[15px] leading-relaxed text-text/80">
+            Gerade ist hier keine Stelle ausgeschrieben. Du siehst dich trotzdem im Team {team.name}?
+            Dann freuen wir uns auf deine Initiativbewerbung.
+          </p>
+          <Button variant="ghost" className="shrink-0 whitespace-nowrap" onClick={() => applyFor("")}>
+            Initiativ bewerben
+          </Button>
+        </RevealBlock>
+      )}
+    </section>
+  );
+}
+
+function TeamIcon({ id }: { id: TeamId }) {
+  const common = {
+    width: 22,
+    height: 22,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+  if (id === "vertrieb") {
+    // Aufwärtstrend
+    return (
+      <svg {...common}>
+        <path d="M3 17l6-6 4 4 8-8" />
+        <path d="M15 7h6v6" />
+      </svg>
+    );
+  }
+  if (id === "kundenbetreuung") {
+    // Headset
+    return (
+      <svg {...common}>
+        <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+        <rect x="3" y="13" width="4" height="6" rx="1.5" />
+        <rect x="17" y="13" width="4" height="6" rx="1.5" />
+        <path d="M19 19c0 1.5-2 2.5-5 2.5" />
+      </svg>
+    );
+  }
+  // Klemmbrett
+  return (
+    <svg {...common}>
+      <rect x="5" y="4" width="14" height="17" rx="2" />
+      <path d="M9 4V3h6v1" />
+      <path d="M9 10h6M9 14h6M9 18h3" />
+    </svg>
   );
 }
 

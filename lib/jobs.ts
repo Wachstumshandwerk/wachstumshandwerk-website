@@ -1,9 +1,45 @@
 /** Listenpunkt: einfacher Satz oder Zwischenüberschrift mit Erläuterung. */
 export type JobItem = string | { title: string; text: string };
 
+export type TeamId = "vertrieb" | "kundenbetreuung" | "backoffice";
+
+export type Team = {
+  id: TeamId;
+  name: string;
+  /** Kurzzeile auf der Team-Kachel. */
+  tagline: string;
+  description: string;
+};
+
+/** Reihenfolge = Reihenfolge der Kacheln und Abschnitte auf /karriere. */
+export const teams: Team[] = [
+  {
+    id: "vertrieb",
+    name: "Vertrieb",
+    tagline: "Gewinnt neue Kunden",
+    description:
+      "Wir bringen Handwerksbetriebe mit Wachstumshandwerk zusammen — vom ersten Anruf bis zur Zusage.",
+  },
+  {
+    id: "kundenbetreuung",
+    name: "Kundenbetreuung",
+    tagline: "Betreut die Interessenten unserer Kunden",
+    description:
+      "Wir kümmern uns um die Anfragen und Angebote unserer Handwerksbetriebe — damit aus Interessenten Aufträge werden.",
+  },
+  {
+    id: "backoffice",
+    name: "Backoffice",
+    tagline: "Hält die Abläufe am Laufen",
+    description:
+      "Organisation, Verwaltung und saubere Prozesse — damit Vertrieb und Kundenbetreuung sich voll auf ihre Gespräche konzentrieren können.",
+  },
+];
+
 export type Job = {
   /** Anker auf /karriere, z. B. /karriere#closer — für Anzeigen-Links. */
   slug: string;
+  team: TeamId;
   /** Wert, der im Bewerbungsformular als Rolle übermittelt wird. */
   role: string;
   title: string;
@@ -88,9 +124,10 @@ const setterContent = {
 };
 
 export const jobs: Job[] = [
-  { slug: "setter", role: "Setter", title: "Setter (m/w/d)", ...setterContent },
+  { slug: "setter", team: "vertrieb", role: "Setter", title: "Setter (m/w/d)", ...setterContent },
   {
     slug: "kundenbetreuung",
+    team: "kundenbetreuung",
     role: "Mitarbeiter im Vertriebsinnendienst / Kundenbetreuung",
     title: "Mitarbeiter im Vertriebsinnendienst / Kundenbetreuung (m/w/d)",
     teaser: "Anfragen qualifizieren. Beratungstermine vorbereiten. Handwerksbetriebe entlasten.",
@@ -191,18 +228,21 @@ export const jobs: Job[] = [
   },
   {
     slug: "telesales",
+    team: "vertrieb",
     role: "Telesales Mitarbeiter",
     title: "Telesales Mitarbeiter (m/w/d)",
     ...setterContent,
   },
   {
     slug: "vertriebsinnendienst",
+    team: "vertrieb",
     role: "Mitarbeiter im Vertriebsinnendienst",
     title: "Mitarbeiter im Vertriebsinnendienst (m/w/d)",
     ...setterContent,
   },
   {
     slug: "telefonverkaeufer",
+    team: "kundenbetreuung",
     role: "Telefonverkäufer",
     title: "Telefonverkäufer (m/w/d)",
     teaser: "Du fasst offene Angebote nach und machst aus Interessenten echte Aufträge.",
@@ -224,6 +264,7 @@ export const jobs: Job[] = [
   },
   {
     slug: "closer",
+    team: "vertrieb",
     role: "Closer",
     title: "Closer (m/w/d)",
     teaser:
@@ -247,3 +288,7 @@ export const jobs: Job[] = [
     ],
   },
 ];
+
+export function jobsOfTeam(team: TeamId): Job[] {
+  return jobs.filter((job) => job.team === team);
+}

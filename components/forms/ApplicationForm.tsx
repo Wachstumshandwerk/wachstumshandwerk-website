@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
 import { MAX_CV_SIZE_BYTES, MAX_CV_SIZE_LABEL } from "@/lib/limits";
-import { jobs } from "@/lib/jobs";
+import { jobsOfTeam, teams } from "@/lib/jobs";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -92,11 +92,17 @@ export function ApplicationForm() {
             className="rounded-xl border border-tannengruen/20 bg-white px-4 py-3 text-[15px] text-text outline-none transition-colors duration-200 focus:border-akzent"
           >
             <option value="">Initiativbewerbung</option>
-            {jobs.map((job) => (
-              <option key={job.slug} value={job.role}>
-                {job.role}
-              </option>
-            ))}
+            {teams
+              .filter((team) => jobsOfTeam(team.id).length > 0)
+              .map((team) => (
+                <optgroup key={team.id} label={team.name}>
+                  {jobsOfTeam(team.id).map((job) => (
+                    <option key={job.slug} value={job.role}>
+                      {job.role}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
           </select>
         </div>
       </div>
