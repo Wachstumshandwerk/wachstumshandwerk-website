@@ -2,10 +2,10 @@
 
 import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
+import { MAX_CV_SIZE_BYTES, MAX_CV_SIZE_LABEL } from "@/lib/limits";
 
 type Status = "idle" | "loading" | "success" | "error";
 
-const MAX_SIZE_MB = 5;
 
 export function ApplicationForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -26,9 +26,9 @@ export function ApplicationForm() {
         setErrorMessage("Der Lebenslauf muss eine PDF-Datei sein.");
         return;
       }
-      if (file.size > MAX_SIZE_MB * 1024 * 1024) {
+      if (file.size > MAX_CV_SIZE_BYTES) {
         setStatus("error");
-        setErrorMessage(`Die Datei darf maximal ${MAX_SIZE_MB} MB groß sein.`);
+        setErrorMessage(`Die Datei darf maximal ${MAX_CV_SIZE_LABEL} groß sein.`);
         return;
       }
     }
@@ -116,7 +116,7 @@ export function ApplicationForm() {
 
       <div className="flex flex-col gap-2">
         <label htmlFor="lebenslauf" className="text-sm font-semibold text-tannengruen">
-          Lebenslauf (PDF, optional, max. {MAX_SIZE_MB} MB)
+          Lebenslauf (PDF, optional, max. {MAX_CV_SIZE_LABEL})
         </label>
         <label
           htmlFor="lebenslauf"

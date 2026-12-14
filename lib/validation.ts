@@ -21,4 +21,4 @@ export const applicationSchema = z.object({
 
 export type ApplicationInput = z.infer<typeof applicationSchema>;
 
-export const MAX_CV_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+export { MAX_CV_SIZE_BYTES, MAX_CV_SIZE_LABEL } from "./limits";

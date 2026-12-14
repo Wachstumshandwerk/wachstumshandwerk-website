@@ -98,7 +98,11 @@ export default function DatenschutzPage() {
               Bei einer Bewerbung über unsere Karriereseite (inkl. optionalem Upload eines
               Lebenslaufs im PDF-Format) verarbeiten wir Ihre Daten ausschließlich zum Zweck der
               Durchführung des Bewerbungsverfahrens auf Grundlage von § 26 BDSG i. V. m.
-              Art. 6 Abs. 1 lit. b DSGVO. Ihre Bewerbungsunterlagen werden nach Abschluss des
+              Art. 6 Abs. 1 lit. b DSGVO. Ihre Bewerbung wird per E-Mail an unser Postfach
+              bewerbung@wachstumshandwerk.de übermittelt. Das Postfach und der Versand laufen über
+              Microsoft 365 (Microsoft Ireland Operations Ltd., One Microsoft Place, South County
+              Business Park, Leopardstown, Dublin 18, Irland), das die Daten in unserem Auftrag auf
+              Grundlage eines Auftragsverarbeitungsvertrags verarbeitet. Ihre Bewerbungsunterlagen werden nach Abschluss des
               Verfahrens gelöscht, sofern keine gesetzliche Aufbewahrungspflicht oder Ihre
               ausdrückliche Einwilligung zur längeren Aufbewahrung (z. B. für einen
               Bewerber-Pool) entgegensteht.
