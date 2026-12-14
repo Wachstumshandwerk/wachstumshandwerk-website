@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
 import { MAX_CV_SIZE_BYTES, MAX_CV_SIZE_LABEL } from "@/lib/limits";
+import { jobs } from "@/lib/jobs";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -91,12 +92,11 @@ export function ApplicationForm() {
             className="rounded-xl border border-tannengruen/20 bg-white px-4 py-3 text-[15px] text-text outline-none transition-colors duration-200 focus:border-akzent"
           >
             <option value="">Initiativbewerbung</option>
-            <option value="Telesales Mitarbeiter">Telesales Mitarbeiter</option>
-            <option value="Mitarbeiter im Vertriebsinnendienst">
-              Mitarbeiter im Vertriebsinnendienst
-            </option>
-            <option value="Telefonverkäufer">Telefonverkäufer</option>
-            <option value="Closer">Closer</option>
+            {jobs.map((job) => (
+              <option key={job.slug} value={job.role}>
+                {job.role}
+              </option>
+            ))}
           </select>
         </div>
       </div>

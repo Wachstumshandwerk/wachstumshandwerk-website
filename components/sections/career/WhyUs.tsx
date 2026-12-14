@@ -5,8 +5,9 @@ import { GrowthCurve } from "@/components/motion/GrowthCurve";
 
 const benefits = [
   {
-    title: "Ungedeckelte Provisionen",
-    description: "Dein Einsatz entscheidet über dein Einkommen — nach oben gibt es kein Limit.",
+    title: "3.000 € brutto + ungedeckelte Provision",
+    description:
+      "Ein sicheres Festgehalt in Vollzeit — und dein Einsatz entscheidet, was obendrauf kommt. Nach oben gibt es kein Limit.",
   },
   {
     title: "Top-Weiterbildung, kostenlos",
