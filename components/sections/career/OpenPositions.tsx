@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { RevealGroup, RevealBlock } from "@/components/motion/RevealBlock";
-import { jobs, offersFor, type Job, type JobItem } from "@/lib/jobs";
+import { jobs, offersFor, payLine, type Job, type JobItem } from "@/lib/jobs";
 
 /** Platz für die fixierte Kopfzeile beim Scrollen zu einer Stelle. */
 const HEADER_OFFSET = 100;
@@ -92,7 +92,7 @@ function JobCard({ job, isOpen, onToggle }: { job: Job; isOpen: boolean; onToggl
           <span className="text-lg font-bold text-tannengruen md:text-xl">{job.title}</span>
           <span className="text-[15px] leading-relaxed text-text/80">{job.teaser}</span>
           <span className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted">
-            Mainz · Vollzeit · 3.000 € brutto + ungedeckelte Provision
+            {payLine(job)}
           </span>
         </span>
         <motion.span

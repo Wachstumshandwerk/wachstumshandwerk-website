@@ -20,17 +20,34 @@ export type Job = {
   offers?: string[];
   /** Optionaler Abschnitt „Was du mit deiner Arbeit bewirkst“. */
   impact?: { items: { title: string; text: string }[]; note?: string };
+  /** false = Festgehalt ohne Provision (Standard: mit ungedeckelter Provision). */
+  commission?: boolean;
   /** Optionaler Schluss über dem Bewerben-Button. */
   outro?: { headline: string; text: string };
 };
 
 const NO_COLD_CALLS = "Keine Kaltakquise: Du sprichst mit Menschen, die selbst angefragt haben.";
 
-/** Was jede Rolle ab Tag 1 bekommt — vor und nach den rollenspezifischen Punkten. */
-const baseOffers: string[] = [
-  "3.000 € brutto Festgehalt im Monat — plus Provision ohne Obergrenze.",
-  "Eine feste Vollzeitstelle.",
-];
+export function hasCommission(job: Job): boolean {
+  return job.commission !== false;
+}
+
+/** Kurzzeile unter dem Stellentitel. */
+export function payLine(job: Job): string {
+  return `Mainz · Vollzeit · Einstiegsgehalt 3.000 € brutto${
+    hasCommission(job) ? " + ungedeckelte Provision" : ""
+  }`;
+}
+
+/** Gehalt und Vollzeit stehen bei jeder Rolle ganz vorn. */
+function baseOffers(job: Job): string[] {
+  return [
+    hasCommission(job)
+      ? "3.000 € brutto Einstiegsgehalt im Monat — plus Provision ohne Obergrenze."
+      : "3.000 € brutto Einstiegsgehalt im Monat.",
+    "Eine feste Vollzeitstelle.",
+  ];
+}
 const sharedOffers: string[] = [
   "Ein Gesprächsleitfaden, den Enver selbst entwickelt hat — und eine Einarbeitung, bis er sitzt.",
   "Ein fertig eingerichtetes CRM, in dem die Anfragen schon auf dich warten.",
@@ -41,7 +58,7 @@ const sharedOffers: string[] = [
 ];
 
 export function offersFor(job: Job): string[] {
-  return [...baseOffers, ...(job.extraOffers ?? []), ...(job.offers ?? sharedOffers)];
+  return [...baseOffers(job), ...(job.extraOffers ?? []), ...(job.offers ?? sharedOffers)];
 }
 
 /**
@@ -73,22 +90,11 @@ const setterContent = {
 export const jobs: Job[] = [
   { slug: "setter", role: "Setter", title: "Setter (m/w/d)", ...setterContent },
   {
-    slug: "telesales",
-    role: "Telesales Mitarbeiter",
-    title: "Telesales Mitarbeiter (m/w/d)",
-    ...setterContent,
-  },
-  {
-    slug: "vertriebsinnendienst",
-    role: "Mitarbeiter im Vertriebsinnendienst",
-    title: "Mitarbeiter im Vertriebsinnendienst (m/w/d)",
-    ...setterContent,
-  },
-  {
     slug: "kundenbetreuung",
     role: "Mitarbeiter im Vertriebsinnendienst / Kundenbetreuung",
     title: "Mitarbeiter im Vertriebsinnendienst / Kundenbetreuung (m/w/d)",
     teaser: "Anfragen qualifizieren. Beratungstermine vorbereiten. Handwerksbetriebe entlasten.",
+    commission: false,
     intro: {
       headline: "Deine Arbeit hält Handwerksbetrieben den Rücken frei.",
       paragraphs: [
@@ -182,6 +188,18 @@ export const jobs: Job[] = [
       headline: "Das passt zu dir?",
       text: "Bewirb dich über unser Bewerbungsformular und erzähl uns kurz, welche Erfahrung du im Kundenkontakt mitbringst und warum dir diese Aufgabe liegt. Wir freuen uns darauf, dich kennenzulernen.",
     },
+  },
+  {
+    slug: "telesales",
+    role: "Telesales Mitarbeiter",
+    title: "Telesales Mitarbeiter (m/w/d)",
+    ...setterContent,
+  },
+  {
+    slug: "vertriebsinnendienst",
+    role: "Mitarbeiter im Vertriebsinnendienst",
+    title: "Mitarbeiter im Vertriebsinnendienst (m/w/d)",
+    ...setterContent,
   },
   {
     slug: "telefonverkaeufer",

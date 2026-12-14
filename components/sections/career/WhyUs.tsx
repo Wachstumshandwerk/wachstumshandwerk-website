@@ -5,9 +5,9 @@ import { GrowthCurve } from "@/components/motion/GrowthCurve";
 
 const benefits = [
   {
-    title: "3.000 € brutto + ungedeckelte Provision",
+    title: "3.000 € brutto zum Einstieg",
     description:
-      "Ein sicheres Festgehalt in Vollzeit — und dein Einsatz entscheidet, was obendrauf kommt. Nach oben gibt es kein Limit.",
+      "Ein sicheres Einstiegsgehalt in Vollzeit. In den Vertriebsrollen kommt ungedeckelte Provision obendrauf — dein Einsatz entscheidet, nach oben gibt es kein Limit.",
   },
   {
     title: "Top-Weiterbildung, kostenlos",
