@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -239,31 +239,28 @@ function JobCard({ job, isOpen, onToggle }: { job: Job; isOpen: boolean; onToggl
         </motion.span>
       </button>
 
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            id={panelId}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
-          >
-            <div className="flex flex-col gap-10 border-t border-tannengruen/10 p-6 md:p-7">
-              {job.intro ? <DetailedJob job={job} /> : <CompactJob job={job} />}
-              {job.outro && (
-                <div className="flex max-w-3xl flex-col gap-2">
-                  <h4 className="text-lg font-bold text-tannengruen">{job.outro.headline}</h4>
-                  <p className="text-[15px] leading-relaxed text-text/80">{job.outro.text}</p>
-                </div>
-              )}
-              <div>
-                <Button onClick={() => applyFor(job.role)}>Auf diese Stelle bewerben</Button>
-              </div>
+      {/* Immer im HTML (nur zugeklappt), damit Google und Google Jobs die Stellentexte lesen. */}
+      <motion.div
+        id={panelId}
+        initial={false}
+        animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="overflow-hidden"
+        inert={!isOpen}
+      >
+        <div className="flex flex-col gap-10 border-t border-tannengruen/10 p-6 md:p-7">
+          {job.intro ? <DetailedJob job={job} /> : <CompactJob job={job} />}
+          {job.outro && (
+            <div className="flex max-w-3xl flex-col gap-2">
+              <h4 className="text-lg font-bold text-tannengruen">{job.outro.headline}</h4>
+              <p className="text-[15px] leading-relaxed text-text/80">{job.outro.text}</p>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+          <div>
+            <Button onClick={() => applyFor(job.role)}>Auf diese Stelle bewerben</Button>
+          </div>
+        </div>
+      </motion.div>
     </article>
   );
 }

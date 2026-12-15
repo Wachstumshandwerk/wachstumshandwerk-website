@@ -4,7 +4,6 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { RevealText } from "@/components/motion/RevealText";
 import { RevealGroup, RevealBlock, RevealListItem } from "@/components/motion/RevealBlock";
 import { useScrollParallax } from "@/hooks/useScrollParallax";
 
@@ -28,18 +27,19 @@ export function Hero() {
           </RevealBlock>
 
           <h1 className="text-5xl font-extrabold leading-[1.08] tracking-tight text-tannengruen md:text-6xl lg:text-7xl">
-            <RevealText triggerOnMount delay={0.08}>
-              Wir erobern deine Zeit zurück.
-            </RevealText>
+            {/* CSS statt Framer Motion: läuft ab dem ersten Frame, ohne auf JavaScript zu warten (LCP). */}
+            <span className="block overflow-hidden">
+              <span className="hero-rise block">Wir erobern deine Zeit zurück.</span>
+            </span>
           </h1>
 
           <RevealGroup className="flex flex-col items-start gap-8" delayChildren={0.2}>
-            <RevealBlock>
+            <div className="hero-fade-up">
               <p className="max-w-2xl text-lg leading-relaxed text-text/80 md:text-xl">
                 Du fokussierst dich auf deine wichtigsten Aufgaben — Mitarbeiter- und
                 Baustellenmanagement —, ohne dass im Vertrieb eine einzige Anfrage liegen bleibt.
               </p>
-            </RevealBlock>
+            </div>
 
             <RevealGroup className="flex flex-col gap-3" stagger={0.08}>
               <ul className="contents">

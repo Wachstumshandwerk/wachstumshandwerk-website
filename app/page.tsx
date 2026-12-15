@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { pageMetadata, defaultTitle, defaultDescription, jsonLd } from "@/lib/site";
+import { faqSchema } from "@/lib/schema";
 import { Hero } from "@/components/sections/landing/Hero";
 import { TrustStrip } from "@/components/sections/landing/TrustStrip";
 import { ProblemSection } from "@/components/sections/landing/ProblemSection";
@@ -11,6 +14,13 @@ import { FounderBridge } from "@/components/sections/landing/FounderBridge";
 import { CaptainMetaphor } from "@/components/sections/landing/CaptainMetaphor";
 import { FAQSection } from "@/components/sections/landing/FAQSection";
 import { ContactCTA } from "@/components/sections/landing/ContactCTA";
+
+export const metadata: Metadata = pageMetadata({
+  title: defaultTitle,
+  description: defaultDescription,
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function Home() {
   return (
@@ -28,6 +38,7 @@ export default function Home() {
       <CaptainMetaphor />
       <ContactCTA />
       <FAQSection />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema)} />
     </>
   );
 }

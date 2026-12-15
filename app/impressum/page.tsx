@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Impressum",
-  description: "Impressum der EH Wachstumshandwerk GmbH.",
-};
+  description:
+    "Impressum der EH Wachstumshandwerk GmbH, Uferstraße 57, 55116 Mainz.",
+  path: "/impressum",
+});
 
 export default function ImpressumPage() {
   return (

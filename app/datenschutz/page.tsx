@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Datenschutzerklärung",
-  description: "Datenschutzerklärung der EH Wachstumshandwerk GmbH.",
-};
+  description:
+    "Datenschutzerklärung der EH Wachstumshandwerk GmbH.",
+  path: "/datenschutz",
+});
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

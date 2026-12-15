@@ -29,3 +29,26 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+/* Hero-Einblendung per CSS: startet mit dem ersten Paint statt nach der Hydration,
+   damit Google den größten Inhalt (LCP) auf dem Handy nicht erst nach Sekunden sieht. */
+@keyframes hero-rise {
+  from { transform: translateY(110%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes hero-fade-up {
+  from { transform: translateY(12px); opacity: 0.01; filter: blur(3px); }
+  to { transform: translateY(0); opacity: 1; filter: blur(0); }
+}
+.hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+.hero-fade-up {
+  animation: hero-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-fade-up {
+    animation: none;
+  }
+}
