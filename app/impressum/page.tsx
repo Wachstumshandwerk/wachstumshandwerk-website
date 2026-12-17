@@ -54,6 +54,11 @@ export default function ImpressumPage() {
           </section>
 
           <section>
+            <h2 className="mb-3 text-lg font-bold text-tannengruen">Steuernummer</h2>
+            <p>26/654/05642</p>
+          </section>
+
+          <section>
             <h2 className="mb-3 text-lg font-bold text-tannengruen">
               Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
             </h2>
